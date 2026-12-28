@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منوشة · المنيو</title>
-<meta name="description" content="منيو منوشة، مصر الجديدة. اختار من المنقوشة والبيتزا والمشروبات وابعت طلبك على واتساب.">
+<meta name="description" content="منيو منوشة الكامل: 13 قسم و72 صنف، من الزعتر والجبنة للبيتزا والمشروبات. الأسعار واضحة والطلب على واتساب.">
 <meta name="theme-color" content="#241409">
 <meta property="og:title" content="منوشة · المنيو">
 <meta property="og:description" content="منقوشة على الحجر، جبنة وزعتر، ومنيو كامل على موبايلك.">
@@ -19,7 +19,7 @@
   --ink:#2a1a10; --ink-2:#5f4633; --ink-3:#917a67;
   --brick:#b34427; --brick-d:#8d3320; --gold:#c08a2e; --zaatar:#5c6f3c;
   --line:rgba(42,26,16,.13); --line-soft:rgba(42,26,16,.07);
-  --header-h:58px; --rail-h:56px;
+  --header-h:58px; --note-h:24px; --rail-h:56px;
   --shadow:0 1px 2px rgba(42,26,16,.05),0 10px 28px -18px rgba(42,26,16,.55);
   --max:1120px;
 }
@@ -43,13 +43,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(251,244,230,.9);backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--line-soft)}
 .topbar-in{height:var(--header-h);max-width:var(--max);margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:12px}
 .brand{display:flex;flex-direction:column;justify-content:center;line-height:1;margin-inline-end:auto}
-.brand-ar{font-family:'Aref Ruqaa',serif;font-size:25px;color:var(--ink)}
+.brand-ar{font-family:'Aref',serif;font-size:25px;color:var(--ink)}
 .brand-en{font-size:7.5px;letter-spacing:.34em;color:var(--ink-3);margin-top:3px;padding-inline-start:.34em}
 .lang{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-2)}
 .lang:active{transform:scale(.96)}
+.top-note{margin:0;padding:0 16px 7px;text-align:center;font-size:10.5px;line-height:1.2;letter-spacing:.01em;color:var(--ink-3)}
+.top-note::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--gold);vertical-align:middle;margin-inline-end:6px;opacity:.9}
 
 /* ---------- category rail ---------- */
-.rail{position:sticky;top:var(--header-h);z-index:45;background:linear-gradient(180deg,rgba(251,244,230,.97),rgba(251,244,230,.9));backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.rail{position:sticky;top:calc(var(--header-h) + var(--note-h));z-index:45;background:linear-gradient(180deg,rgba(251,244,230,.97),rgba(251,244,230,.9));backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
 .rail-in{
   display:flex;gap:8px;overflow-x:auto;padding:9px 14px;scrollbar-width:none;
   scroll-snap-type:x proximity;overscroll-behavior-x:contain;
@@ -77,7 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   mask-image:radial-gradient(120% 80% at 50% 0,#000 0,transparent 72%);
 }
 .hero-place{margin:0;font-size:11px;letter-spacing:.16em;color:rgba(248,236,214,.62)}
-.hero-mark{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(46px,15.5vw,64px);line-height:1.05;margin:8px 0 0;color:#fbf1dd;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.hero-mark{font-family:'Aref',serif;font-weight:700;font-size:clamp(46px,15.5vw,64px);line-height:1.05;margin:8px 0 0;color:#fbf1dd;text-shadow:0 2px 0 rgba(0,0,0,.18)}
 .hero-latin{margin:6px 0 0;font-size:9.5px;letter-spacing:.42em;color:var(--gold);padding-inline-start:.42em}
 .hero-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 12px;max-width:190px}
 .hero-rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(192,138,46,.65),transparent)}
@@ -91,9 +93,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero-hint{margin:14px 0 0;font-size:11.5px;color:rgba(248,236,214,.5)}
 
 /* ---------- sections ---------- */
-.cat{max-width:var(--max);margin:0 auto;padding:26px 14px 0;scroll-margin-top:calc(var(--header-h) + var(--rail-h) + 10px)}
+.cat{max-width:var(--max);margin:0 auto;padding:26px 14px 0;scroll-margin-top:calc(var(--header-h) + var(--note-h) + var(--rail-h) + 10px)}
 .cat-head{display:flex;align-items:baseline;gap:10px;padding:0 4px 12px;border-bottom:1px solid var(--line-soft);margin-bottom:12px}
-.cat-title{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:26px;line-height:1.25;margin:0;color:var(--ink)}
+.cat-title{font-family:'Aref',serif;font-weight:700;font-size:26px;line-height:1.25;margin:0;color:var(--ink)}
 .cat-en{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);padding-inline-start:.2em}
 .cat-count{margin-inline-start:auto;font-size:11px;color:var(--ink-3);white-space:nowrap}
 .grid{display:grid;grid-template-columns:1fr;gap:9px}
@@ -124,6 +126,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .item-body{flex:1 1 auto;min-width:0}
 .nm-ar{margin:0;font-size:16px;font-weight:800;line-height:1.32;letter-spacing:-.005em;overflow-wrap:anywhere}
 .nm-en{margin:2px 0 0;font-size:10.5px;color:var(--ink-3);letter-spacing:.04em;line-height:1.3}
+.nm-desc{margin:3px 0 0;font-size:10.5px;line-height:1.4;color:var(--ink-3);opacity:.92;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .price{margin-top:7px;display:flex;align-items:baseline;gap:4px}
 .price b{font-size:15px;font-weight:800;color:var(--brick-d);font-variant-numeric:tabular-nums}
 .price i{font-style:normal;font-size:10.5px;color:var(--ink-3);letter-spacing:.02em}
@@ -144,8 +147,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .closing-line{margin:0 auto;max-width:34ch;font-size:13.5px;color:var(--ink-2);line-height:1.7}
 .closing-call{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--brick-d);border-bottom:1px solid rgba(179,68,39,.35);padding-bottom:2px}
 .foot{margin-top:26px;padding:26px 18px calc(120px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(180deg,rgba(246,233,210,0),rgba(246,233,210,.85));border-top:1px solid var(--line-soft)}
-.foot-brand{font-family:'Aref Ruqaa',serif;font-size:22px;margin:0;color:var(--ink)}
+.foot-brand{font-family:'Aref',serif;font-size:22px;margin:0;color:var(--ink)}
 .foot-meta{margin:4px 0 0;font-size:11px;color:var(--ink-3)}
+.foot-branches{margin-top:16px}
+.foot-h{margin:0 0 8px;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.branches{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:540px;margin:0 auto}
+.branch{font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;box-shadow:0 1px 2px rgba(42,26,16,.04)}
+.foot-hot{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:11.5px;color:var(--ink-2);font-weight:700}
+.foot-hot b{font-size:15px;color:var(--brick-d);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 
 /* ---------- cart bar ---------- */
 .cartbar{
@@ -175,7 +184,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sheet.open{transform:none}
 .sheet-grip{width:38px;height:4px;border-radius:99px;background:rgba(42,26,16,.16);margin:8px auto 2px;flex:0 0 auto}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 10px;flex:0 0 auto}
-.sheet-head h2{margin:0;font-family:'Aref Ruqaa',serif;font-size:23px;font-weight:700}
+.sheet-head h2{margin:0;font-family:'Aref',serif;font-size:23px;font-weight:700}
 .sheet-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:13px;color:var(--ink-2);line-height:1}
 .sheet-body{overflow-y:auto;padding:0 14px;flex:1 1 auto}
 .srow{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px dashed rgba(42,26,16,.14)}
@@ -229,7 +238,7 @@ body{background-image:radial-gradient(circle at 1px 1px, rgba(42,26,16,.035) 1px
 .hero-seal{display:none}
 .seal-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(192,138,46,.38)}
 .seal-ring-2{inset:16px;border-color:rgba(192,138,46,.22)}
-.seal-mark{position:absolute;inset:0;display:grid;place-items:center;font-family:'Aref Ruqaa',serif;font-size:30px;color:rgba(248,236,214,.82);transform:rotate(-6deg)}
+.seal-mark{position:absolute;inset:0;display:grid;place-items:center;font-family:'Aref',serif;font-size:30px;color:rgba(248,236,214,.82);transform:rotate(-6deg)}
 .seal-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(192,138,46,.7)}
 .seal-dot-a{top:-2px;left:50%;margin-left:-2px}
 .seal-dot-b{bottom:-2px;left:50%;margin-left:-2px}
@@ -256,7 +265,7 @@ body{background-image:radial-gradient(circle at 1px 1px, rgba(42,26,16,.035) 1px
 
 /* rail width on desktop */
 @media (min-width:760px){
-  .rail-in{max-width:var(--max);margin:0 auto;justify-content:center;padding:10px 16px}
+  .rail-in{max-width:var(--max);margin:0 auto;justify-content:flex-start;padding:10px 16px}
 }
 
 /* add button */
@@ -267,16 +276,18 @@ body{background-image:radial-gradient(circle at 1px 1px, rgba(42,26,16,.035) 1px
 
 /* per-category tints */
 .cat[data-cat="zaatar"]  .thumb{--t1:#eff1de;--t2:#dde5c4;--ic:#5c6f3c}
-.cat[data-cat="cheese"]  .thumb{--t1:#f9ecd6;--t2:#f0d9b3;--ic:#b34427}
-.cat[data-cat="egg"]     .thumb{--t1:#fbeed8;--t2:#f4dcae;--ic:#b37227}
-.cat[data-cat="meat"]    .thumb{--t1:#f6e3d8;--t2:#ebcdb9;--ic:#9a3f24}
+.cat[data-cat="omelet"]  .thumb{--t1:#fbeed8;--t2:#f4dcae;--ic:#b37227}
 .cat[data-cat="shawarma"].thumb{--t1:#f7e7d1;--t2:#eed1ac;--ic:#b35a27}
-.cat[data-cat="special"] .thumb{--t1:#f5e7d3;--t2:#e8d2ab;--ic:#b34427}
+.cat[data-cat="djej"]    .thumb{--t1:#f8ead6;--t2:#eed7b0;--ic:#b35a27}
+.cat[data-cat="jebneh"]  .thumb{--t1:#f9ecd6;--t2:#f0d9b3;--ic:#b34427}
+.cat[data-cat="lahmeh"]  .thumb{--t1:#f6e3d8;--t2:#ebcdb9;--ic:#9a3f24}
+.cat[data-cat="seafood"] .thumb{--t1:#e9f0ee;--t2:#d3e2df;--ic:#456451}
+.cat[data-cat="kiri"]    .thumb{--t1:#f9e6de;--t2:#f0d0c2;--ic:#a8442f}
+.cat[data-cat="xxl"]     .thumb{--t1:#f5e7d3;--t2:#e8d2ab;--ic:#b34427}
 .cat[data-cat="pizza"]   .thumb{--t1:#fae8d1;--t2:#f2d5ae;--ic:#b34427}
 .cat[data-cat="mini"]    .thumb{--t1:#f8f0dd;--t2:#eee0c2;--ic:#a5781f}
-.cat[data-cat="sides"]   .thumb{--t1:#eff1de;--t2:#dee5c6;--ic:#5c6f3c}
-.cat[data-cat="sweet"]   .thumb{--t1:#f9e6de;--t2:#f0d0c2;--ic:#a8442f}
-.cat[data-cat="drinks"]  .thumb{--t1:#eaf0ec;--t2:#d7e3dd;--ic:#456451}
+.cat[data-cat="mashroub"].thumb{--t1:#eaf0ec;--t2:#d7e3dd;--ic:#456451}
+.cat[data-cat="zyadat"]  .thumb{--t1:#eff1de;--t2:#dee5c6;--ic:#5c6f3c}
 .thumb{background:linear-gradient(155deg,var(--t1,#f8ebd3) 0%,var(--t2,#f1dcba) 100%)}
 .thumb svg{stroke:var(--ic,var(--brick))}
 
@@ -326,7 +337,7 @@ body.lock .cartbar{transform:translateY(160%);pointer-events:none}
 .sheet-foot .btn-wa svg{width:18px;height:18px}
 .done{padding:18px 18px 6px;text-align:center}
 .done-mark{width:54px;height:54px;border-radius:50%;background:#1f7a3f;color:#fff;font-size:26px;display:grid;place-items:center;margin:6px auto 10px}
-.done h3{margin:0 0 4px;font-family:'Aref Ruqaa',serif;font-size:24px;font-weight:700}
+.done h3{margin:0 0 4px;font-family:'Aref',serif;font-size:24px;font-weight:700}
 .done p{margin:0 0 14px;font-size:13px;color:var(--ink-2)}
 .done p b{font-size:15px;color:var(--ink)}
 .done .btn{width:100%;margin-bottom:8px}
@@ -344,6 +355,7 @@ body.lock .cartbar{transform:translateY(160%);pointer-events:none}
     </a>
     <button class="lang" id="langBtn" type="button" aria-label="Switch language">EN</button>
   </div>
+  <p class="top-note" data-i18n="note">يضاف 14% خدمة + خدمة التوصيل</p>
 </header>
 
 <nav class="rail" aria-label="أقسام المنيو">
@@ -390,6 +402,11 @@ body.lock .cartbar{transform:translateY(160%);pointer-events:none}
 <footer class="foot">
   <p class="foot-brand" data-i18n="brand">منوشة</p>
   <p class="foot-meta"><span data-i18n="place">مصر الجديدة · القاهرة</span> · <span data-i18n="prices">الأسعار بالجنيه المصري</span></p>
+  <div class="foot-branches">
+    <p class="foot-h" data-i18n="branchesTitle">فروعنا</p>
+    <div class="branches" id="footBranches"></div>
+  </div>
+  <a class="foot-hot" href="tel:19027"><span data-i18n="hotlineLabel">الهوت لاين</span> <b dir="ltr">19027</b></a>
 </footer>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -435,82 +452,130 @@ body.lock .cartbar{transform:translateY(160%);pointer-events:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* منوشة — بيانات المنيو. الأسعار بالقروش (100 قرش = 1 جنيه). */
+/* منوشة — بيانات المنيو الحقيقي. المصدر: منيو منوشة المطبوع (13 قسم، 72 صنف). الأسعار بالقروش (100 قرش = 1 جنيه). */
 const VENUE = {
   nameAr: "منوشة",
   nameEn: "Man'oucheh",
   cityAr: "مصر الجديدة · القاهرة",
   cityEn: "Heliopolis, Cairo",
   phoneLocal: "01222409020",
-  phoneIntl: "201222409020"
+  phoneIntl: "201222409020",
+  hotline: "19027",
+  noteAr: "يضاف 14% خدمة + خدمة التوصيل",
+  noteEn: "14% service charge + delivery applies",
+  branches: [
+    { ar: "Dplo", en: "Dplo" },
+    { ar: "Stella New", en: "Stella New" },
+    { ar: "heliopolis rehab", en: "heliopolis rehab" },
+    { ar: "مدينة نصر", en: "Nasr City" },
+    { ar: "mohandseen", en: "mohandseen" },
+    { ar: "heliopolis club", en: "heliopolis club" },
+    { ar: "Smart Village", en: "Smart Village" },
+  ]
 };
 
 const CATS = [
-  { id: "zaatar",   ar: "زعتر",     en: "Za'atar",  icon: "leaf"  },
-  { id: "cheese",   ar: "جبنة",     en: "Cheese",   icon: "cheese"},
-  { id: "egg",      ar: "عجة",      en: "Egg",      icon: "egg"   },
-  { id: "meat",     ar: "لحمة",     en: "Meat",     icon: "meat"  },
-  { id: "shawarma", ar: "شاورما",   en: "Shawarma", icon: "wrap"  },
-  { id: "special",  ar: "سبيشال",   en: "Special",  icon: "star"  },
-  { id: "pizza",    ar: "بيتزا",    en: "Pizza",    icon: "pizza" },
-  { id: "mini",     ar: "ميني",     en: "Mini",     icon: "mini"  },
-  { id: "sides",    ar: "إضافات",   en: "Sides",    icon: "fries" },
-  { id: "sweet",    ar: "حلو",      en: "Sweet",    icon: "sweet" },
-  { id: "drinks",   ar: "مشروبات",  en: "Drinks",   icon: "cup"   }
+  { id: "zaatar", ar: "زعتر", en: "ZA'ATAR", icon: "leaf" },
+  { id: "omelet", ar: "عجة", en: "OMELET", icon: "egg" },
+  { id: "shawarma", ar: "شاورما", en: "SHAWARMA", icon: "wrap" },
+  { id: "djej", ar: "دجاج", en: "DJEJ", icon: "chicken" },
+  { id: "jebneh", ar: "جبنة", en: "JEBNEH", icon: "cheese" },
+  { id: "lahmeh", ar: "لحمة", en: "LAHMEH", icon: "meat" },
+  { id: "seafood", ar: "سي فود", en: "SEA FOOD", icon: "fish" },
+  { id: "kiri", ar: "كيري مناقيش", en: "KIRI MANAKEESH", icon: "cheese" },
+  { id: "xxl", ar: "XXL", en: "XXL", icon: "star" },
+  { id: "pizza", ar: "مان بيتزا", en: "MAN' PIZZA", icon: "pizza" },
+  { id: "mini", ar: "ميني أوش", en: "MINIOUCHEH", icon: "mini" },
+  { id: "mashroub", ar: "مشروب", en: "MASHROUB", icon: "cup" },
+  { id: "zyadat", ar: "زيادات", en: "ZYADAT", icon: "fries" },
 ];
 
 const ITEMS = [
   /* زعتر */
-  { c:"zaatar", ar:"منقوشة زعتر",              en:"Zaatar Manousheh",        p:10800 },
-  { c:"zaatar", ar:"زعتر وجبنة",               en:"Zaatar and Cheese",       p:11800 },
-  { c:"zaatar", ar:"زعتر وحلوم",               en:"Za'atar and Halloumi",    p:12900 },
-  { c:"zaatar", ar:"زعتر ولبنة",               en:"Za'atar and Labneh",      p:10400 },
-  { c:"zaatar", ar:"منقوشة سبانخ",             en:"Spinach Manousheh",       p:12000 },
-  /* جبنة */
-  { c:"cheese", ar:"منقوشة جبنة حلوم",         en:"Halloumi Cheese Manousheh", p:12800 },
-  { c:"cheese", ar:"منقوشة لبنة",              en:"Labneh Manousheh",        p:11400 },
-  { c:"cheese", ar:"جبنة موتزاريلا",           en:"Mozzarella Cheese",       p:12500 },
-  { c:"cheese", ar:"جبنة مشكلة",               en:"Mixed Cheese",            p:13500 },
-  { c:"cheese", ar:"جبنة كيري",                en:"Kiri Cheese",             p:9000  },
-  { c:"cheese", ar:"جبنة عكاوي",               en:"Akkawi Cheese",           p:10800 },
-  { c:"cheese", ar:"جبنة وبيبروني",            en:"Cheese and Pepperoni",    p:14800 },
-  { c:"cheese", ar:"جبنة وبسطرمة",             en:"Cheese and Basterma",     p:17100 },
-  { c:"cheese", ar:"جبنة وتركي",               en:"Cheese and Turkey",       p:14800 },
+  { c:"zaatar", ar:"زعتر", en:"Zaatar", p:8500 },
+  { c:"zaatar", ar:"زعتر ولبنة", en:"Zaatar w Lebneh", p:8800 },
+  { c:"zaatar", ar:"زعتر وجبنة", en:"Zaatar w Jebneh", p:9200 },
+  { c:"zaatar", ar:"زعتر وحلوم", en:"Zaatar w Halloum", p:10000 },
   /* عجة */
-  { c:"egg", ar:"بيض وجبنة",                   en:"Egg and Cheese",          p:17700 },
-  { c:"egg", ar:"بيض وجبنة وبسطرمة",           en:"Eggs, Cheese and Pastrami", p:20000 },
-  { c:"egg", ar:"بيض وجبنة وتركي",             en:"Eggs, Cheese and Turkey", p:19000 },
-  /* لحمة */
-  { c:"meat", ar:"منقوشة لحمة",                en:"Manousheh with Meat",     p:12000 },
-  { c:"meat", ar:"منقوشة فيلي",                en:"Philly Manousheh",        p:16500 },
-  { c:"meat", ar:"حلوم وبيكون بقري",           en:"Halloumi and Beef Bacon", p:15500 },
+  { c:"omelet", ar:"بيض وجبنة", en:"Bayd w Jebneh", p:14000, d:"بيض + جبنة + زبدة" },
+  { c:"omelet", ar:"بيض وجبنة وهوت دوج", en:"Bayd w Jebneh w Hot Dog", p:14500, d:"بيض + جبنة + هوت دوج + زبدة" },
+  { c:"omelet", ar:"بيض وجبنة وتركي", en:"Bayd w Jebneh w Turkey", p:15500, d:"بيض + جبنة + تركي" },
+  { c:"omelet", ar:"بيض وجبنة وبسطرمة", en:"Bayd w Jebneh w Basterma", p:16000, d:"بيض + جبنة + بسطرمة" },
+  { c:"omelet", ar:"سبانخ", en:"Sabaneh", p:6500 },
   /* شاورما */
-  { c:"shawarma", ar:"شاورما فراخ",            en:"Chicken Shawarma",        p:16500 },
-  { c:"shawarma", ar:"فراخ وجبنة",             en:"Chicken and Cheese",      p:17100 },
-  { c:"shawarma", ar:"فاهيتا فراخ",            en:"Chicken Fajita",          p:16500 },
-  /* سبيشال */
-  { c:"special", ar:"تونة سبيشال",             en:"Special Tuna",            p:20500 },
-  { c:"special", ar:"فراخ سبيشال",             en:"Special Chicken",         p:20500 },
-  /* بيتزا */
-  { c:"pizza", ar:"بيتزا فيرجن",               en:"Virgin Pizza",            p:19000 },
-  { c:"pizza", ar:"بيتزا سادة",                en:"Plain Pizza",             p:20000 },
-  { c:"pizza", ar:"بيتزا إكسترا",              en:"Extra Pizza",             p:23900 },
-  /* ميني */
-  { c:"mini", ar:"منقوشة زعتر صغيرة",          en:"Mini Za'atar",            p:2600  },
-  { c:"mini", ar:"صفيحة صغيرة",                en:"Mini Sfeeha",             p:2600  },
-  { c:"mini", ar:"بيتزا صغيرة",                en:"Small Pizza",             p:2600  },
-  /* إضافات */
-  { c:"sides", ar:"بطاطس مقلية",               en:"French Fries",            p:5700  },
-  { c:"sides", ar:"طبق خضار",                  en:"Green Plate",             p:2900  },
-  /* حلو */
-  { c:"sweet", ar:"شوكولاتة وموز",             en:"Chocolate and Banana",    p:13000 },
-  { c:"sweet", ar:"لبنة بالعسل",               en:"Labneh with Honey",       p:9900  },
-  { c:"sweet", ar:"تشيز كيك",                  en:"Cheesecake",              p:11000 },
-  /* مشروبات */
-  { c:"drinks", ar:"كوكاكولا",                 en:"Coca-Cola",               p:3600  },
-  { c:"drinks", ar:"مياه معدنية",              en:"Mineral Water",           p:2500  },
-  { c:"drinks", ar:"قهوة تركي",                en:"Turkish Coffee",          p:4500  },
-  { c:"drinks", ar:"شاي بالنعناع",             en:"Mint Tea",                p:3500  }
+  { c:"shawarma", ar:"شاورما دجاج", en:"Shawarma Djej", p:13000, d:"دجاج + صوص توم" },
+  { c:"shawarma", ar:"شاورما لحمة", en:"Shawarma Lahmah", p:13500, d:"لحمة + طحينة + طماطم + بقدونس" },
+  /* دجاج */
+  { c:"djej", ar:"دجاج وجبنة", en:"Djej w Jebneh", p:13500, d:"دجاج + جبنة + مخلل + صوص توم" },
+  { c:"djej", ar:"فاهيتا دجاج", en:"Fajita Djej", p:13000, d:"دجاج + فاهيتا + جبنة + مايونيز" },
+  /* جبنة */
+  { c:"jebneh", ar:"جبنة حلوم", en:"Jebneh Halloum", p:10500 },
+  { c:"jebneh", ar:"جبنة وجامبون", en:"Jebneh w Jambon", p:12000 },
+  { c:"jebneh", ar:"جبنة ورومي", en:"Jebneh w Roumi", p:12000 },
+  { c:"jebneh", ar:"جبنة وبسطرمة", en:"Jebneh w Basterma", p:12600 },
+  { c:"jebneh", ar:"جبنة وتركي", en:"Jebneh w Turkey", p:12000 },
+  { c:"jebneh", ar:"جبنة", en:"Jebneh", p:9500 },
+  { c:"jebneh", ar:"جبنة موتزاريلا", en:"Mozzarella Cheese", p:10000 },
+  { c:"jebneh", ar:"جبنة ميكس", en:"Mix Cheese", p:11000 },
+  { c:"jebneh", ar:"جبنة وبيبروني", en:"Jebneh w Pepperoni", p:12000 },
+  /* لحمة */
+  { c:"lahmeh", ar:"لحمة بعجين", en:"Lahmeh Ba3ajine", p:10000 },
+  { c:"lahmeh", ar:"سجق وجبنة", en:"Sojok w Jebneh", p:14500 },
+  { c:"lahmeh", ar:"روستو وجبنة", en:"Rosto w Jebneh", p:14000 },
+  { c:"lahmeh", ar:"فيلادلفيا", en:"Philadelphia", p:14500 },
+  { c:"lahmeh", ar:"حلوم بيف بيكون", en:"Halloum w Beef Bacon", p:13000 },
+  /* سي فود */
+  { c:"seafood", ar:"تونة", en:"Tuna", p:15000 },
+  /* كيري مناقيش */
+  { c:"kiri", ar:"عكاوي", en:"Akkawi", p:8600 },
+  { c:"kiri", ar:"عكاوي وقشقوان", en:"Akkawi & Kashkawan", p:9500 },
+  { c:"kiri", ar:"كيري", en:"Kiri", p:7200 },
+  { c:"kiri", ar:"كيري وبسطرمة", en:"Kiri & Pastrami", p:13600 },
+  { c:"kiri", ar:"كيري وتركي", en:"Kiri & Turkey", p:11200 },
+  { c:"kiri", ar:"كيري وهوت دوج", en:"Kiri & Hotdog", p:11200 },
+  { c:"kiri", ar:"كيري وجامبون", en:"Kiri & Jambon", p:11200 },
+  { c:"kiri", ar:"كيري وبيبروني", en:"Kiri & Pepperoni", p:11200 },
+  { c:"kiri", ar:"كيري ومحمرة", en:"Kiri & Muhammara", p:9500 },
+  { c:"kiri", ar:"كيري وسجق", en:"Kiri & Sausage", p:11500 },
+  { c:"kiri", ar:"محمرة مع ميكس جبن", en:"Muhammara & Mixed Cheese", p:9500 },
+  { c:"kiri", ar:"موزاريلا ومحمرة", en:"Mozzarella & Muhammara", p:9500 },
+  /* XXL */
+  { c:"xxl", ar:"كفتة سبشيال", en:"Kafta Special", p:17100 },
+  { c:"xxl", ar:"دجاج سبشيال", en:"Djej Special", p:17100 },
+  { c:"xxl", ar:"تونة سبشيال", en:"Tuna Special", p:17100 },
+  { c:"xxl", ar:"سجق سبشيال", en:"Sojok Special", p:17100 },
+  /* مان بيتزا */
+  { c:"pizza", ar:"فيرجن", en:"Virgin", p:14500, d:"صوص بيتزا + موتزاريلا + مشروم + فلفل أخضر + طماطم + صوص حار" },
+  { c:"pizza", ar:"عادي", en:"3adi", p:16000, d:"موتزاريلا + صوص + مشروم + فلفل" },
+  { c:"pizza", ar:"إكسترا", en:"Extra", p:20000, d:"بيف + موتزاريلا + صوص + مشروم + فلفل" },
+  { c:"pizza", ar:"إكستريم", en:"Extreme", p:20000, d:"بيف + هوت دوج + سلامي + فلفل + زيتون + مشروم" },
+  { c:"pizza", ar:"دجاج", en:"Chicken", p:20000, d:"دجاج + مشروم + صوص + صوص باربكيو" },
+  { c:"pizza", ar:"تونة", en:"Tuna", p:20000, d:"تونة + مشروم + فلفل + زيتون" },
+  { c:"pizza", ar:"سجق", en:"Sausage", p:20000, d:"سجق + صوص + فلفل أخضر" },
+  { c:"pizza", ar:"بسطرمة", en:"Pastrami", p:20000, d:"بسطرمة + صوص + مشروم + فلفل" },
+  { c:"pizza", ar:"دجاج رانش", en:"Chicken Ranch", p:20000, d:"دجاج + صوص رانش" },
+  { c:"pizza", ar:"تركي", en:"Turkish", p:20000, d:"تركي مدخن + صوص + مشروم" },
+  { c:"pizza", ar:"بيبروني", en:"Pepperoni", p:20000, d:"بيبروني + صوص + جبنة" },
+  /* ميني أوش */
+  { c:"mini", ar:"زعتر", en:"Zaatar", p:2000 },
+  { c:"mini", ar:"سفيفة", en:"Safiha", p:2000 },
+  { c:"mini", ar:"سبانخ", en:"Sabanekh", p:2000 },
+  { c:"mini", ar:"حلوم", en:"Halloum", p:2000 },
+  { c:"mini", ar:"بيتزا صغير", en:"Pizza Zghir", p:2000 },
+  { c:"mini", ar:"محمرة وجبنة", en:"Mohamara w Jebneh", p:2000 },
+  { c:"mini", ar:"هوت دوج", en:"Hot Dog", p:2000 },
+  /* مشروب */
+  { c:"mashroub", ar:"قهوة تركي", en:"Turkish Coffee", p:4000 },
+  { c:"mashroub", ar:"قهوة فرنساوي", en:"French Coffee", p:4000 },
+  { c:"mashroub", ar:"أسبريسو", en:"Espresso", p:4000 },
+  { c:"mashroub", ar:"أسبريسو دوبل", en:"Double Espresso", p:6000 },
+  { c:"mashroub", ar:"شاي", en:"Tea", p:3000 },
+  { c:"mashroub", ar:"مياه صغيرة", en:"Small Water", p:2000 },
+  { c:"mashroub", ar:"حاجة ساقعة", en:"Cold Drink", p:3000 },
+  { c:"mashroub", ar:"شوكولا وموز", en:"Chocolate w Moze", p:11500 },
+  /* زيادات */
+  { c:"zyadat", ar:"بطاطس مقلية", en:"Batata Me2lieh", p:4800 },
+  { c:"zyadat", ar:"صحن خضرا", en:"Sahn Khodra", p:2000 },
 ];
 
 </script>
@@ -531,7 +596,9 @@ const ITEMS = [
     mini:  '<circle cx="9" cy="10" r="3.2"/><circle cx="15.4" cy="9.4" r="2.4"/><circle cx="12" cy="16" r="2.8"/>',
     fries: '<path d="M6.4 9.4h11.2l-1 10.2a1.2 1.2 0 0 1-1.2 1.1H8.6a1.2 1.2 0 0 1-1.2-1.1L6.4 9.4Z"/><path d="M9.2 9.4V5.6M12 9.4V4.4M14.8 9.4V5.6"/>',
     sweet: '<path d="M12 4.2c2.2 3.2 5 4.4 5 8a5 5 0 0 1-10 0c0-3.6 2.8-4.8 5-8Z"/><path d="M12 9.6v6"/>',
-    cup:   '<path d="M7.2 8.4h8.4v5.4a4 4 0 0 1-4 4h-.4a4 4 0 0 1-4-4V8.4Z"/><path d="M15.6 9.6h1.5a2.4 2.4 0 0 1 0 4.8h-1.5"/><path d="M6 21h10"/>'
+    cup:   '<path d="M7.2 8.4h8.4v5.4a4 4 0 0 1-4 4h-.4a4 4 0 0 1-4-4V8.4Z"/><path d="M15.6 9.6h1.5a2.4 2.4 0 0 1 0 4.8h-1.5"/><path d="M6 21h10"/>',
+    chicken:'<path d="M14.6 4.6c2 1.4 2.6 4.2 1.2 6.2l-3.1 4.3-5.6-4.1 3.1-4.3c1.4-2 3.7-2.5 5.4-2.1Z"/><path d="M7.1 11 3.6 15.8a2 2 0 0 0 .5 2.9l.5.4a2 2 0 0 0 2.8-.5l3-4.1"/><path d="M13.6 12.9 17 16.3"/>',
+    fish:  '<path d="M3.8 12c3-3.6 6.3-5.4 9.6-5.4 2.6 0 4.9 1.5 6.6 4.1-1.7 3.4-4 5.1-6.9 5.1-3.3 0-6.4-1.3-9.3-3.8Z"/><circle cx="7.6" cy="10.6" r=".9"/><path d="M3.8 12 2 8.6v6.8L3.8 12Z"/>'
   };
 
   var T = {
@@ -544,6 +611,7 @@ const ITEMS = [
       clear: "امسح الطلب", review: "راجع الطلب",
       closing: "لو عايز تعدّل أو تضيف حاجة، اكتبها في رسالة الواتساب قبل ما تبعتها.",
       callUs: "اتصل بينا", prices: "الأسعار بالجنيه المصري",
+      note: VENUE.noteAr, branchesTitle: "فروعنا", hotlineLabel: "الهوت لاين",
       empty: "مفيش حاجة في الطلب لسه. اختار من المنيو فوق.",
       added: "اتضاف للطلب", unitCount: function (n) { return n + (n === 1 ? " صنف" : " أصناف"); },
       catCount: function (n) { return n + (n === 1 ? " صنف" : " أصناف"); },
@@ -560,6 +628,7 @@ const ITEMS = [
       clear: "Clear order", review: "Review order",
       closing: "Anything else you want, write it in the WhatsApp message before you send it.",
       callUs: "Call us", prices: "Prices in Egyptian pounds",
+      note: VENUE.noteEn, branchesTitle: "Our branches", hotlineLabel: "Hotline",
       empty: "Nothing in your order yet. Pick something from the menu.",
       added: "Added to your order", unitCount: function (n) { return n + (n === 1 ? " item" : " items"); },
       catCount: function (n) { return n + (n === 1 ? " item" : " items"); },
@@ -645,6 +714,7 @@ const ITEMS = [
           '<div class="item-body">' +
             '<h3 class="nm-ar">' + (lang === "ar" ? it.ar : it.en) + "</h3>" +
             '<p class="nm-en">' + (lang === "ar" ? it.en : it.ar) + "</p>" +
+            (it.d && lang === "ar" ? '<p class="nm-desc">' + it.d + "</p>" : "") +
             '<div class="price"><b>' + money(it.p) + "</b><i>" + T[lang].unit + "</i></div>" +
           "</div>" +
           '<button class="add' + (q ? " done" : "") + '" type="button" data-add="' + o.i + '" aria-label="' + (lang === "ar" ? "أضف " : "Add ") + (lang === "ar" ? it.ar : it.en) + '">' +
@@ -666,6 +736,12 @@ const ITEMS = [
       var k = n.getAttribute("data-i18n");
       if (t[k]) n.textContent = t[k];
     });
+    var fb = document.getElementById("footBranches");
+    if (fb) {
+      fb.innerHTML = VENUE.branches.map(function (b) {
+        return '<span class="branch">' + (lang === "ar" ? b.ar : b.en) + "</span>";
+      }).join("");
+    }
     els.langBtn.textContent = lang === "ar" ? "EN" : "ع";
     els.langBtn.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل للعربية");
   }
